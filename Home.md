@@ -1,1 +1,1 @@
-Welcome to the auto-record wiki!
+Welcome to the AutoRecord wiki!
