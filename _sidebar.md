@@ -1,7 +1,0 @@
-* [Home](home.md)
-* [Nullability](nullability.md)
-* [Record Builder](record-builder.md)
-* [Memoization](memoization.md)
-* [Ignored components](ignored-components.md)
-* [Array components](array-components.md)
-* [JaCoCo exclusion](jacoco-exclusion.md)
