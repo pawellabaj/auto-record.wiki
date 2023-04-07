@@ -17,9 +17,9 @@ It provides an easy way to avoid writing repetitive boilerplate code. It generat
 
 ## How to use AutoRecord
 
-| :memo: Note                                                                                                                                                                            |
-|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Below, we will illustrate an AutoValue class without a generated builder class. If you're more interested in the builder support, continue reading at AutoValue with Builders instead. |
+| :memo: Note                                                                                                                                             |
+|:--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Below, we will illustrate a record without a generated builder. If you want to learn how to use builders, please go to [Builders](Record-Builder) page. |
 
 Create your value class as an `interface`, with an accessor method for each desired property, and annotate it with `@AutoValue` annotation:
 
