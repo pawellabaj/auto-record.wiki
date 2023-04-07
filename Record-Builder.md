@@ -1,1 +1,94 @@
-To generate a builder for record...
+Builders are a useful pattern that allow you to specify a set of optional parameters when creating a record, which can improve readability and reduce the need for constructor overloading.
+
+AutoRecord provides support for generating builders using the [Randgalt/record-builder](https://github.com/Randgalt/record-builder) library. 
+
+## Enabling Builder Generation
+
+To enable builder generation for a given interface, simply add the `@AutoRecord.Options(withBuilder = true)` annotation to the interface. 
+This will cause AutoRecord to add the `@RecordBuilder` annotation to generated record and this will cause generating a builder.
+
+The generated record includes a static `builder()` method, which return a new builder instance.
+It includes also a `toBuilder()` method, which returns a builder instance with the values from the existing record.
+
+## Example interface and generated record
+Here's an example interface and the corresponding generated record that demonstrates builder generation:
+
+```java
+import pl.com.labaj.autorecord.AutoRecord;
+
+@AutoRecord
+@AutoRecord.Options(withBuilder = true)
+interface Person {
+    String name();
+    int age();
+}
+```
+
+Here's the corresponding generated record:
+
+```java
+import static java.util.Objects.requireNonNull;
+
+import io.soabase.recordbuilder.core.RecordBuilder;
+import java.lang.String;
+import javax.annotation.processing.Generated;
+import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
+
+@Generated("pl.com.labaj.autorecord.AutoRecord")
+@GeneratedWithAutoRecord
+@RecordBuilder
+@RecordBuilder.Options(addClassRetainedGenerated = true)
+record PersonRecord(String name, int age) implements Person {
+  PersonRecord {
+    requireNonNull(name, () -> "name must not be null");
+  }
+
+  static PersonRecordBuilder builder() {
+    return PersonRecordBuilder.builder();
+  }
+
+  PersonRecordBuilder toBuilder() {
+      return PersonRecordBuilder.builder().name(name).age(age);
+  }
+}
+```
+
+You can create the record instance with using builder:
+
+```java
+PersonRecord person = PersonRecord.builder()
+    .name("Joe")
+    .age(25)
+    .build();
+PersonRecord olderPerson = person.toBuilder()
+    .age(50)
+    .build();
+```
+
+It is recommended to provide a factory methods in your interface to make it easier to use your record builders.
+These methods should have a clear and descriptive names. Here is an example of what they might look like:
+
+```java
+import pl.com.labaj.autorecord.AutoRecord;
+
+@AutoRecord
+interface Person {
+    String name();
+    int age();
+
+    static PersonRecord create(String name, int age) {
+        return new PersonRecord(name, age);
+    }
+
+    static PersonRecordBuilder toBuilder(Person person) {
+        return ((PersonRecord) person).toBuilder();
+    }
+}
+```
+
+## Customizing Builder Generation
+
+If you want to customize the builder generation process, you can use the options provided by the _RecordBuilder_ library. 
+It requires annotation the interface with `io.soabase.recordbuilder.core.RecordBuilder.Options` annotation.
+
+For more information, refer to the library's [documentation](https://github.com/Randgalt/record-builder/blob/master/customizing.md).
