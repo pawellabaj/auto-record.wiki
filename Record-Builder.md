@@ -4,14 +4,14 @@ AutoRecord provides support for generating builders using the [Randgalt/record-b
 
 ## Enabling Builder Generation
 
-To enable builder generation for a given interface, simply add the `@AutoRecord.Options(withBuilder = true)` annotation to the interface. 
+To enable builder generation for a given interface, simply add the `@AutoRecord.Options(withBuilder = true)` annotation to it. 
 This will cause AutoRecord to add the `@RecordBuilder` annotation to generated record and this will cause generating a builder.
 
 The generated record includes a static `builder()` method, which return a new builder instance.
 It includes also a `toBuilder()` method, which returns a builder instance with the values from the existing record.
 
 ## Example interface and generated record
-Here's an example interface and the corresponding generated record that demonstrates builder generation:
+Here's an example interface:
 
 ```java
 import pl.com.labaj.autorecord.AutoRecord;
@@ -24,7 +24,7 @@ interface Person {
 }
 ```
 
-Here's the corresponding generated record:
+Here's the corresponding generated record that demonstrates builder generation:
 
 ```java
 import static java.util.Objects.requireNonNull;
@@ -32,10 +32,8 @@ import static java.util.Objects.requireNonNull;
 import io.soabase.recordbuilder.core.RecordBuilder;
 import java.lang.String;
 import javax.annotation.processing.Generated;
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
 
 @Generated("pl.com.labaj.autorecord.AutoRecord")
-@GeneratedWithAutoRecord
 @RecordBuilder
 @RecordBuilder.Options(addClassRetainedGenerated = true)
 record PersonRecord(String name, int age) implements Person {

@@ -5,7 +5,7 @@ If you want to allow a component to be nullable, you can annotate the correspond
 
 ## Example interface and generated record
 
-Here's an example interface and the corresponding generated record that demonstrates nullability checking:
+Here's an example interface:
 
 ```java
 import pl.com.labaj.autorecord.AutoRecord;
@@ -19,11 +19,8 @@ interface Person {
 }
 ```
 
-The `email()` method is annotated, hence `email` component could be `null`.
 
-The `age()` method returns a primitve type, so nullability check is not applied for `age` component
-
-Here's the corresponding generated record:
+Here's the corresponding generated record that demonstrates nullability checking:
 
 ```java
 import static java.util.Objects.requireNonNull;
@@ -31,13 +28,13 @@ import static java.util.Objects.requireNonNull;
 import java.lang.String;
 import javax.annotation.Nullable;
 import javax.annotation.processing.Generated;
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
 
 @Generated("pl.com.labaj.autorecord.AutoRecord")
-@GeneratedWithAutoRecord
 record PersonRecord(String name, int age, @Nullable String email) implements Person {
   PersonRecord {
     requireNonNull(name, () -> "name must not be null");
   }
 }
 ```
+
+A compact constructor with nullability checking is generated. The `email()` method is annotated, hence `email` component could be `null`.  The `age()` method returns a primitve type, so nullability check is not applied for `age` component
