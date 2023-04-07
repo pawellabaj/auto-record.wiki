@@ -17,7 +17,11 @@ It provides an easy way to avoid writing repetitive boilerplate code. It generat
 
 ## How to use AutoRecord
 
-To use AutoRecord, simply annotate your interface with @AutoRecord:
+| :memo: Note                                                                                                                                                                            |
+|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Below, we will illustrate an AutoValue class without a generated builder class. If you're more interested in the builder support, continue reading at AutoValue with Builders instead. |
+
+Create your value class as an `interface`, with an accessor method for each desired property, and annotate it with `@AutoValue` annotation:
 
 ```java
 import pl.com.labaj.autorecord.AutoRecord;
@@ -29,7 +33,7 @@ interface Person {
 }
 ```
 
-AutoRecord will then generate a Java record class that implements your interface. The constructor parameters correspond, in order, to the abstract accessor methods:
+AutoRecord will then generate a Java `record` that implements your interface. The constructor parameters correspond, in order, to the abstract accessor methods:
 
 ```java
 import static java.util.Objects.requireNonNull;
@@ -44,6 +48,30 @@ record PersonRecord(String name, int age) implements Person {
   PersonRecord {
     requireNonNull(name, () -> "name must not be null");
   }
+}
+```
+
+You can create the record instance with canonical constructor then:
+
+```java
+PersonRecord person = new PersonRecord("Joe", 25);
+```
+
+It is recommended to provide a factory method in your interface to make it easier to create instances of your record. 
+This method should have a clear and descriptive name and take all required parameters for creating an instance of the record. 
+Here is an example of what this might look like:
+
+```java
+import pl.com.labaj.autorecord.AutoRecord;
+
+@AutoRecord
+interface Person {
+    String name();
+    int age();
+
+    static PersonRecord create(String name, int age) {
+        return new PersonRecord(name, age);
+    }
 }
 ```
 
