@@ -3,7 +3,7 @@ This means that all record components will be considered non-null by default, an
 
 If you want to allow a component to be nullable, you can annotate the corresponding method in the interface with `javax.annotation.Nullable` annotation.
 
-## Example interface and generated record
+### Example interface and generated record
 
 Here's an example interface:
 

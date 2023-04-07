@@ -10,7 +10,7 @@ This will cause AutoRecord to add the `@RecordBuilder` annotation to generated r
 The generated record includes a static `builder()` method, which return a new builder instance.
 It includes also a `toBuilder()` method, which returns a builder instance with the values from the existing record.
 
-## Example interface and generated record
+### Example interface and generated record
 Here's an example interface:
 
 ```java
@@ -86,7 +86,50 @@ interface Person {
 
 ## Customizing Builder Generation
 
-If you want to customize the builder generation process, you can use the options provided by the _RecordBuilder_ library. 
-It requires annotation the interface with `io.soabase.recordbuilder.core.RecordBuilder.Options` annotation.
+If you want to customize the builder generation process, you can add the `RecordBuilder.Options` annotation to the interface.
 
-For more information, refer to the library's [documentation](https://github.com/Randgalt/record-builder/blob/master/customizing.md).
+### Example interface and generated record
+Here's an example interface:
+
+```java
+import io.soabase.recordbuilder.core.RecordBuilder;
+import pl.com.labaj.autorecord.AutoRecord;
+
+@AutoRecord
+@AutoRecord.Options(withBuilder = true)
+@RecordBuilder.Options(suffix = "_Creator")
+interface Person {
+    String name();
+    int age();
+}
+```
+
+Here's the corresponding generated record that demonstrates builder generation:
+
+```java
+import static java.util.Objects.requireNonNull;
+
+import io.soabase.recordbuilder.core.RecordBuilder;
+import java.lang.String;
+import javax.annotation.processing.Generated;
+
+@Generated("pl.com.labaj.autorecord.AutoRecord")
+@RecordBuilder
+@RecordBuilder.Options(suffix = "_Creator", addClassRetainedGenerated = true)
+record PersonRecord(String name, int age) implements Person {
+    PersonRecord {
+        requireNonNull(name, () -> "name must not be null");
+    }
+
+    static PersonRecord_Creator builder() {
+        return PersonRecord_Creator.builder();
+    }
+
+    PersonRecord_Creator toBuilder() {
+        return PersonRecord_Creator.builder().name(name).age(age);
+    }
+}
+
+```
+
+For more information, refer to the _RecordBuilder_ library's [documentation](https://github.com/Randgalt/record-builder/blob/master/customizing.md).
