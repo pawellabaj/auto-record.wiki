@@ -33,7 +33,7 @@ the `@AutoRecord` annotation. This can help reduce duplication and make it easie
 To create a custom annotation, you need to:
 * annotate it with `@AutoRecord.Template` annotation
 * place it in `pl.com.labaj.autorecord` package
-* set its retention policy to `CLASS` or 
+* set its retention policy to `CLASS`
 * set its target to `TYPE`
 
 You can set `@AutoRecord.Options` and `@RecordBuilder.Options` applied to all generation triggered by the custom annotation.
