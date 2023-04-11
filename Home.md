@@ -2,10 +2,6 @@ AutoRecord - Java record source generator
 
 ## What is AutoRecord
 
-Google [AutoValue](https://github.com/google/auto) has long been used as a way to work with _Value Classes_ in an easy way.
-However, when Java [records](https://docs.oracle.com/en/java/javase/17/language/records.html) were introduced, they lacked some features that AutoValue had, such as nullability checking, builders, and memoization.
-This is why AutoRecord was created.
-
 AutoRecord is a code generator that helps you easily generate Java records.
 It provides an easy way to avoid writing repetitive boilerplate code. It generates the code with features such as:
 * [nullability](Nullability) checking
@@ -14,6 +10,10 @@ It provides an easy way to avoid writing repetitive boilerplate code. It generat
 * [ignoring fields](Ignored-components) in `hashCode` and `equals` methods
 * generated _common_ methods the record has an [array component](Array-components)
 * exclusion from [JaCoCo test coverage](JaCoCo-exclusion) analysis
+
+Google [AutoValue](https://github.com/google/auto) has long been used as a way to work with _Value Classes_ in an easy way.
+However, when Java [records](https://docs.oracle.com/en/java/javase/17/language/records.html) were introduced, they lacked some features that AutoValue had, such as nullability checking, builders, and memoization.
+This is why AutoRecord was created.
 
 ## How to use AutoRecord
 
