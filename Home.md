@@ -24,6 +24,18 @@ This is why AutoRecord was created.
 Create your value class as an `interface`, with an accessor method for each desired property, and annotate it with `@AutoValue` annotation:
 
 ```java
+import pl.com.labaj.autorecord.AutoRecord;
+
+@AutoRecord
+interface Person {
+    String name();
+    int age();
+}
+```
+
+AutoRecord will then generate a Java `record` that implements your interface. The constructor parameters correspond, in order, to the interface methods:
+
+```java
 import static java.util.Objects.requireNonNull;
 
 import java.lang.String;
@@ -36,22 +48,6 @@ record PersonRecord(String name, int age) implements Person {
     PersonRecord {
         requireNonNull(name, () -> "name must not be null");
     }
-}
-```
-
-AutoRecord will then generate a Java `record` that implements your interface. The constructor parameters correspond, in order, to the interface methods:
-
-```java
-import static java.util.Objects.requireNonNull;
-
-import java.lang.String;
-import javax.annotation.processing.Generated;
-
-@Generated("pl.com.labaj.autorecord.AutoRecord")
-record PersonRecord(String name, int age) implements Person {
-  PersonRecord {
-    requireNonNull(name, () -> "name must not be null");
-  }
 }
 ```
 
