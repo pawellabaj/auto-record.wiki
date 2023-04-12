@@ -33,9 +33,11 @@ import java.lang.Override;
 import java.lang.String;
 import java.util.Objects;
 import javax.annotation.processing.Generated;
+import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
 import pl.com.labaj.autorecord.Ignored;
 
 @Generated("pl.com.labaj.autorecord.AutoRecord")
+@GeneratedWithAutoRecord
 record PersonRecord(String name, int age, @Ignored String debugInfo) implements Person {
     PersonRecord {
         requireNonNull(name, () -> "name must not be null");

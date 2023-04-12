@@ -28,12 +28,14 @@ import static java.util.Objects.requireNonNull;
 import java.lang.String;
 import javax.annotation.Nullable;
 import javax.annotation.processing.Generated;
+import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
 
 @Generated("pl.com.labaj.autorecord.AutoRecord")
+@GeneratedWithAutoRecord
 record PersonRecord(String name, int age, @Nullable String email) implements Person {
-  PersonRecord {
-    requireNonNull(name, () -> "name must not be null");
-  }
+    PersonRecord {
+        requireNonNull(name, () -> "name must not be null");
+    }
 }
 ```
 

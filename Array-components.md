@@ -8,6 +8,8 @@ That's why, when there is an array component in generated record, AutoRecord gen
 Here's an example interface:
 
 ```java
+import pl.com.labaj.autorecord.AutoRecord;
+
 @AutoRecord
 interface Person {
     String name();
@@ -27,8 +29,10 @@ import java.lang.String;
 import java.util.Arrays;
 import java.util.Objects;
 import javax.annotation.processing.Generated;
+import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
 
 @Generated("pl.com.labaj.autorecord.AutoRecord")
+@GeneratedWithAutoRecord
 record PersonRecord(String name, String[] permissions) implements Person {
     PersonRecord {
         requireNonNull(name, () -> "name must not be null");
@@ -64,5 +68,4 @@ record PersonRecord(String name, String[] permissions) implements Person {
                 "]";
     }
 }
-
 ```

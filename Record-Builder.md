@@ -32,22 +32,24 @@ import static java.util.Objects.requireNonNull;
 import io.soabase.recordbuilder.core.RecordBuilder;
 import java.lang.String;
 import javax.annotation.processing.Generated;
+import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
 
 @Generated("pl.com.labaj.autorecord.AutoRecord")
+@GeneratedWithAutoRecord
 @RecordBuilder
 @RecordBuilder.Options(addClassRetainedGenerated = true)
 record PersonRecord(String name, int age) implements Person {
-  PersonRecord {
-    requireNonNull(name, () -> "name must not be null");
-  }
+    PersonRecord {
+        requireNonNull(name, () -> "name must not be null");
+    }
 
-  static PersonRecordBuilder builder() {
-    return PersonRecordBuilder.builder();
-  }
+    static PersonRecordBuilder builder() {
+        return PersonRecordBuilder.builder();
+    }
 
-  PersonRecordBuilder toBuilder() {
-      return PersonRecordBuilder.builder().name(name).age(age);
-  }
+    PersonRecordBuilder toBuilder() {
+        return PersonRecordBuilder.builder().name(name).age(age);
+    }
 }
 ```
 
@@ -70,12 +72,13 @@ These methods should have a clear and descriptive names. Here is an example of w
 import pl.com.labaj.autorecord.AutoRecord;
 
 @AutoRecord
+@AutoRecord.Options(withBuilder = true)
 interface Person {
     String name();
     int age();
 
-    static PersonRecord create(String name, int age) {
-        return new PersonRecord(name, age);
+    static PersonRecordBuilder builder() {
+        return PersonRecord.builder();
     }
 
     static PersonRecordBuilder toBuilder(Person person) {
@@ -112,8 +115,10 @@ import static java.util.Objects.requireNonNull;
 import io.soabase.recordbuilder.core.RecordBuilder;
 import java.lang.String;
 import javax.annotation.processing.Generated;
+import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
 
 @Generated("pl.com.labaj.autorecord.AutoRecord")
+@GeneratedWithAutoRecord
 @RecordBuilder
 @RecordBuilder.Options(suffix = "_Creator", addClassRetainedGenerated = true)
 record PersonRecord(String name, int age) implements Person {
@@ -129,7 +134,6 @@ record PersonRecord(String name, int age) implements Person {
         return PersonRecord_Creator.builder().name(name).age(age);
     }
 }
-
 ```
 
 For more information, refer to the _RecordBuilder_ library's [documentation](https://github.com/Randgalt/record-builder/blob/master/customizing.md).
