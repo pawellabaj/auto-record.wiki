@@ -30,6 +30,7 @@ Here's the corresponding generated record that demonstrates builder generation:
 import static java.util.Objects.requireNonNull;
 
 import io.soabase.recordbuilder.core.RecordBuilder;
+import java.lang.Override;
 import java.lang.String;
 import javax.annotation.processing.Generated;
 import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
@@ -37,7 +38,9 @@ import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
 @Generated("pl.com.labaj.autorecord.AutoRecord")
 @GeneratedWithAutoRecord
 @RecordBuilder
-@RecordBuilder.Options(addClassRetainedGenerated = true)
+@RecordBuilder.Options(
+        addClassRetainedGenerated = true
+)
 record PersonRecord(String name, int age) implements Person {
     PersonRecord {
         requireNonNull(name, () -> "name must not be null");
@@ -48,7 +51,7 @@ record PersonRecord(String name, int age) implements Person {
     }
 
     PersonRecordBuilder toBuilder() {
-        return PersonRecordBuilder.builder().name(name).age(age);
+        return PersonRecordBuilder.builder(this);
     }
 }
 ```
@@ -65,8 +68,11 @@ PersonRecord olderPerson = person.toBuilder()
     .build();
 ```
 
-It is recommended to provide a factory methods in your interface to make it easier to use your record builders.
-These methods should have a clear and descriptive names. Here is an example of what they might look like:
+It is recommended to provide in your interface:
+* a factory method with a clear and descriptive name to get the record builder
+* an abstract `toBuilder` method that is implemented in the record
+
+Here is an example of what it might look like:
 
 ```java
 import pl.com.labaj.autorecord.AutoRecord;
@@ -81,9 +87,7 @@ interface Person {
         return PersonRecord.builder();
     }
 
-    static PersonRecordBuilder toBuilder(Person person) {
-        return ((PersonRecord) person).toBuilder();
-    }
+    PersonRecordBuilder toBuilder();
 }
 ```
 
@@ -135,5 +139,9 @@ record PersonRecord(String name, int age) implements Person {
     }
 }
 ```
+
+| :memo: Note                                                                                                                          |
+|:-------------------------------------------------------------------------------------------------------------------------------------|
+| It is recommended to use `builder()` and `toBuilder()` methods from an interface or generated record and not from generated builder. |
 
 For more information, refer to the _RecordBuilder_ library's [documentation](https://github.com/Randgalt/record-builder/blob/master/customizing.md).

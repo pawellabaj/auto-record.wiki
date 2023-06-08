@@ -187,6 +187,7 @@ import pl.com.labaj.autorecord.memoizer.LongMemoizer;
 record PersonRecord(String name, int age, @Nullable LongMemoizer longComputingMemoizer) implements Person {
     PersonRecord {
         requireNonNull(name, () -> "name must not be null");
+        requireNonNull(longComputingMemoizer, () -> "longComputingMemoizer must not be null");
     }
 
     PersonRecord(String name, int age) {
@@ -199,6 +200,7 @@ record PersonRecord(String name, int age, @Nullable LongMemoizer longComputingMe
         return longComputingMemoizer.computeAsLongIfAbsent(() -> Person.super.longComputing());
     }
 }
+
 ```
 
 An _artificial_ `longComputingMemoizer` component is introduced to keep memoized value of first _original_ `longComputing()` method execution.
