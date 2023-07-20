@@ -53,11 +53,10 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
 @Retention(SOURCE)
 @Target(TYPE)
 @AutoRecord.Template(
-        recordOptions = @AutoRecord.Options(withBuilder = true, memoizedHashCode = true, memoizedToString = true),
-        builderOptions = @RecordBuilder.Options(useImmutableCollections = true)
+        recordOptions = @AutoRecord.Options(withBuilder = true),
+        builderOptions = @RecordBuilder.Options(useUnmodifiableCollections = true)
 )
-public @interface FullAutoRecordWithBuilderImmutableCollection {
-}
+public @interface AutoRecordWithBuilder {}
 ```
 
 Then, you can use this custom annotation instead of @AutoRecord on your record interfaces:
