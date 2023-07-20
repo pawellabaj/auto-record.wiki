@@ -3,12 +3,13 @@ This means that all record components will be considered non-null by default, an
 
 If you want to allow a component to be nullable, you can annotate the corresponding method in the interface with `javax.annotation.Nullable` annotation.
 
-### Example interface and generated record
+# Example interface and generated record
 
 Here's an example interface:
 
 ```java
 import pl.com.labaj.autorecord.AutoRecord;
+
 import javax.annotation.Nullable;
 
 @AutoRecord
@@ -23,20 +24,20 @@ interface Person {
 Here's the corresponding generated record that demonstrates nullability checking:
 
 ```java
-import static java.util.Objects.requireNonNull;
-
-import java.lang.String;
+import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
 import javax.annotation.Nullable;
 import javax.annotation.processing.Generated;
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
+
+import static java.util.Objects.requireNonNull;
 
 @Generated("pl.com.labaj.autorecord.AutoRecord")
 @GeneratedWithAutoRecord
 record PersonRecord(String name, int age, @Nullable String email) implements Person {
     PersonRecord {
-        requireNonNull(name, () -> "name must not be null");
+        requireNonNull(name, "name must not be null");
     }
 }
 ```
 
-A compact constructor with nullability checking is generated. The `email()` method is annotated, hence `email` component could be `null`.  The `age()` method returns a primitve type, so nullability check is not applied for `age` component
+A compact constructor with nullability checking is generated. The `email()` method is annotated with `Nullable` annotation, hence `email` component could be `null`. 
+The `age()` method returns a primitve type, so nullability check is not applied for `age` component

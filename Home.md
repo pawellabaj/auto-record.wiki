@@ -1,27 +1,30 @@
 AutoRecord - Java record source generator
 
-## What is AutoRecord
+# What is AutoRecord
 
 AutoRecord is a code generator that helps you easily generate Java records.
 It provides an easy way to avoid writing repetitive boilerplate code. It generates the code with features such as:
 * [nullability](Nullability) checking
-* generated [builder](Record-Builder) for the record
+* [builders](Record-Builder) - incorporating [Randgalt/record-builder](https://github.com/Randgalt/record-builder) library
 * [memoization](Memoization)
 * [ignoring fields](Ignored-components) in `hashCode` and `equals` methods
 * generated _common_ methods if the record has an [array component](Array-components)
 * exclusion from [JaCoCo test coverage](JaCoCo-exclusion) analysis
 
+AutoRecord allows users to customize record generation process by:
+* specifying [options](Single-record-options)
+* using [custom annotation](Custom-annotations) templates
+* implementing [custom extensions](Extensions)
+
+# Why AutoRecord was created
+
 Google [AutoValue](https://github.com/google/auto) has long been used as a way to work with _Value Classes_ in an easy way.
 However, when Java [records](https://docs.oracle.com/en/java/javase/17/language/records.html) were introduced, they lacked some features that AutoValue had, such as nullability checking, builders, and memoization.
 This is why AutoRecord was created.
 
-## How to use AutoRecord
+# How to use AutoRecord
 
-| :memo: Note                                                                                                                                             |
-|:--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Below, we will illustrate a record without a generated builder. If you want to learn how to use builders, please go to [Builders](Record-Builder) page. |
-
-Create your value class as an `interface`, with an accessor method for each desired property, and annotate it with `@AutoValue` annotation:
+Create your value class as an `interface`, with an accessor method for each desired property, and annotate it with [@AutoRecord](https://github.com/pawellabaj/auto-record/blob/main/modules/auto-record/src/main/java/pl/com/labaj/autorecord/AutoRecord.java) annotation:
 
 ```java
 import pl.com.labaj.autorecord.AutoRecord;
@@ -69,15 +72,20 @@ interface Person {
     String name();
     int age();
 
-    static PersonRecord create(String name, int age) {
+    static Person create(String name, int age) {
         return new PersonRecord(name, age);
     }
 }
 ```
 
-## Getting started
+| :memo: Note                                                                                                                                                              |
+|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Here you can see example of generated record with all features provided by the library: [Full.java](https://gist.github.com/pawellabaj/c773e35a17e3f7f4d75d2829d75680df) |
 
-### Maven
+
+# Getting started
+
+## Maven
 
 Add the following dependency to your `pom.xml` file:
 
@@ -89,7 +97,7 @@ Add the following dependency to your `pom.xml` file:
 </dependency>
 ```
 
-### Gradle
+## Gradle
 
 Declare the following dependency in your `build.gradle` script:
 
@@ -99,6 +107,6 @@ dependencies {
 }
 ```
 
-### IDE
+## IDE
 
 Depending on your IDE you are likely to need to enable Annotation Processing in your IDE settings.
