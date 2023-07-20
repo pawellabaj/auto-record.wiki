@@ -7,7 +7,7 @@ It provides an easy way to avoid writing repetitive boilerplate code. It generat
 * [nullability](Nullability) checking
 * [builders](Record-Builder) - incorporating [Randgalt/record-builder](https://github.com/Randgalt/record-builder) library
 * [memoization](Memoization)
-* [ignoring fields](Ignored-components) in `hashCode` and `equals` methods
+* [ignoring fields](Ignored-components) in `hashCode()` and `equals()` methods
 * generated _common_ methods if the record has an [array component](Array-components)
 * exclusion from [JaCoCo test coverage](JaCoCo-exclusion) analysis
 
