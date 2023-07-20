@@ -1,9 +1,15 @@
 * [Home](Home)
+
+----
+
 * [Nullability](Nullability)
-* [Record Builder](Record-Builder)
 * [Memoization](Memoization)
-* [Ignored components](Ignored-components)
-* [Array components](Array-components)
+* [Record Builder](Record-Builder)
+* Components
+  * [Ignored components](Ignored-components)
+  * [Array components](Array-components)
+* Customization
+  * [Single record options](Single-record-options)
+  * [Custom annotations](Custom-annotations) 
+  * [Extensions](Extensions) 
 * [JaCoCo exclusion](JaCoCo-exclusion)
-* [Customization](Customization.md)
-* [Extensions](Extensions) 
