@@ -25,6 +25,11 @@ Here is an example of what it might look like:
 @AutoRecord.Extension(extensionClass = LoggingExtension.class, parameters = "info")
 ```
 
+| :memo: Note                                                                                                       |
+|:------------------------------------------------------------------------------------------------------------------|
+| Class specified in `extensionClass1 method must be already present on classpath during the annotation processing. |
+
+
 ## For single record generation
 
 To add extensions to the generation of a single record, you have to use the `@AutoRecord.Extension` annotations next to `@AutoRecod`. You can add many extensions.
