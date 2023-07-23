@@ -1,9 +1,9 @@
 If you need to have certain components in your record that should be ignored in the `hashCode()` and `equals()` calculation - 
 they are not relevant for equality checks - AutoRecord provides an easy way to achieve this. 
 
-# How to ignore a component
+# How to ignore a recordComponent
 
-To ignore a component, simply add `@Ignored` annotation to the corresponding method in the interface.
+To ignore a recordComponent, simply add `@Ignored` annotation to the corresponding method in the interface.
 
 ## Example interface and generated record
 Here's an example interface:
@@ -22,7 +22,7 @@ interface Person {
 }
 ```
 
-Here's the corresponding generated record that demonstrates ignoring the component:
+Here's the corresponding generated record that demonstrates ignoring the recordComponent:
 
 ```java
 import pl.com.labaj.autorecord.GeneratedWithAutoRecord;

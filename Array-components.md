@@ -4,7 +4,7 @@ In records, the default behavior of the `equals()` method is to check the equali
 This works well for primitive fields or fields whose type overrides `equals()`, but this behavior doesn’t work as expected for array fields. 
 Look for more information at [java:S6218](https://rules.sonarsource.com/java/RSPEC-6218/) Sonar rule.
 
-That's why, when there is an array component in generated record, AutoRecord generates `hashCode()`, `equals()` and `toString()` methods.
+That's why, when there is an array recordComponent in generated record, AutoRecord generates `hashCode()`, `equals()` and `toString()` methods.
 
 # Example interface and generated record
 Here's an example interface:
@@ -19,7 +19,7 @@ interface Person {
 }
 ```
 
-Here's the corresponding generated record that demonstrates array component handling:
+Here's the corresponding generated record that demonstrates array recordComponent handling:
 
 ```java
 import pl.com.labaj.autorecord.GeneratedWithAutoRecord;

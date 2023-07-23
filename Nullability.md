@@ -1,7 +1,7 @@
 AutoRecord generates nullability checks for record components by default. 
 This means that all record components will be considered non-null by default, and an appropriate compact constructor will be generated. 
 
-If you want to allow a component to be nullable, you can annotate the corresponding method in the interface with `javax.annotation.Nullable` annotation.
+If you want to allow a recordComponent to be nullable, you can annotate the corresponding method in the interface with `javax.annotation.Nullable` annotation.
 
 # Example interface and generated record
 
@@ -39,5 +39,5 @@ record PersonRecord(String name, int age, @Nullable String email) implements Per
 }
 ```
 
-A compact constructor with nullability checking is generated. The `email()` method is annotated with `Nullable` annotation, hence `email` component could be `null`. 
-The `age()` method returns a primitve type, so nullability check is not applied for `age` component
+A compact constructor with nullability checking is generated. The `email()` method is annotated with `Nullable` annotation, hence `email` recordComponent could be `null`. 
+The `age()` method returns a primitve type, so nullability check is not applied for `age` recordComponent

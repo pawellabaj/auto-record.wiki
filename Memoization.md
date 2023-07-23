@@ -82,7 +82,7 @@ record PersonHRecord(String name, int age, @Nullable IntMemoizer hashCodeMemoize
 }
 ```
 
-An _artificial_ `hashCodeMemoizer` component is introduced to keep memoized value of first `_hashCode()` method execution. 
+An _artificial_ `hashCodeMemoizer` recordComponent is introduced to keep memoized value of first `_hashCode()` method execution. 
 To not force user to use main constructor with _artificial_ components, additional constructor is generated with _expected_ parameters only.
 
 # toString memoization
@@ -146,7 +146,7 @@ record PersonSRecord(String name, int age, @Nullable Memoizer<String> toStringMe
 }
 ```
 
-An _artificial_ `toStringMemoizer` component is introduced to keep memoized value of first `_toString()` method execution.
+An _artificial_ `toStringMemoizer` recordComponent is introduced to keep memoized value of first `_toString()` method execution.
 To not force user to use main constructor with _artificial_ components, additional constructor is generated with _expected_ parameters only.
 
 # default method memoization
@@ -207,5 +207,5 @@ record PersonMRecord(String name, int age, @Nullable LongMemoizer slowComputingM
 }
 ```
 
-An _artificial_ `slowComputingMethodMemoizer` component is introduced to keep memoized value of first _original_ `slowComputingMethod()` method execution.
+An _artificial_ `slowComputingMethodMemoizer` recordComponent is introduced to keep memoized value of first _original_ `slowComputingMethod()` method execution.
 To not force user to use main constructor with _artificial_ components, additional constructor is generated with _expected_ parameters only.
