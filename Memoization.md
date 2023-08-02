@@ -12,8 +12,6 @@ This will cause AutoRecord to generate a memoized version of the `hashCode()` me
 Here's an example interface:
 
 ```java
-import pl.com.labaj.autorecord.AutoRecord;
-
 @AutoRecord
 @AutoRecord.Options(memoizedHashCode = true)
 interface PersonH {
@@ -25,18 +23,6 @@ interface PersonH {
 Here's the corresponding generated record that demonstrates `hashCode` memoization:
 
 ```java
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
-import pl.com.labaj.autorecord.Memoized;
-import pl.com.labaj.autorecord.memoizer.IntMemoizer;
-
-import javax.annotation.Nullable;
-import javax.annotation.processing.Generated;
-import java.util.Objects;
-
-import static java.util.Objects.hash;
-import static java.util.Objects.requireNonNull;
-import static java.util.Objects.requireNonNullElseGet;
-
 @Generated("pl.com.labaj.autorecord.AutoRecord")
 @GeneratedWithAutoRecord
 record PersonHRecord(String name, int age, @Nullable IntMemoizer hashCodeMemoizer) implements PersonH {
@@ -94,8 +80,6 @@ This will cause AutoRecord to generate a memoized version of the `toString()` me
 Here's an example interface:
 
 ```java
-import pl.com.labaj.autorecord.AutoRecord;
-
 @AutoRecord
 @AutoRecord.Options(memoizedToString = true)
 interface PersonS {
@@ -107,17 +91,6 @@ interface PersonS {
 Here's the corresponding generated record that demonstrates `toString` memoization:
 
 ```java
-import static java.util.Objects.requireNonNull;
-import static java.util.Objects.requireNonNullElseGet;
-
-import java.lang.Override;
-import java.lang.String;
-import javax.annotation.Nullable;
-import javax.annotation.processing.Generated;
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
-import pl.com.labaj.autorecord.Memoized;
-import pl.com.labaj.autorecord.memoizer.Memoizer;
-
 @Generated("pl.com.labaj.autorecord.AutoRecord")
 @GeneratedWithAutoRecord
 record PersonSRecord(String name, int age, @Nullable Memoizer<String> toStringMemoizer) implements PersonS {
@@ -158,9 +131,6 @@ This will cause AutoRecord to generate a memoized version of the method.
 Here's an example interface:
 
 ```java
-import pl.com.labaj.autorecord.AutoRecord;
-import pl.com.labaj.autorecord.Memoized;
-
 @AutoRecord
 interface PersonM {
     String name();
@@ -176,16 +146,6 @@ interface PersonM {
 Here's the corresponding generated record that demonstrates `defualt` method memoization:
 
 ```java
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
-import pl.com.labaj.autorecord.Memoized;
-import pl.com.labaj.autorecord.memoizer.LongMemoizer;
-
-import javax.annotation.Nullable;
-import javax.annotation.processing.Generated;
-
-import static java.util.Objects.requireNonNull;
-import static java.util.Objects.requireNonNullElseGet;
-
 @Generated("pl.com.labaj.autorecord.AutoRecord")
 @GeneratedWithAutoRecord
 record PersonMRecord(String name, int age, @Nullable LongMemoizer slowComputingMethodMemoizer) implements PersonM {

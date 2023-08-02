@@ -24,11 +24,6 @@ Generated builder will add non-optional setter methods for optional record compo
 In addition, `LoggingExtension` and `IsPersonAdultVerifierExtension` extensions will be used during ht generation process.
 
 ```java
-import io.soabase.recordbuilder.core.RecordBuilder;
-import pl.com.labaj.autorecord.AutoRecord;
-import pl.com.labaj.autorecord.extension.compact.IsPersonAdultVerifierExtension;
-import pl.com.labaj.autorecord.extension.compact.LoggingExtension;
-
 @AutoRecord
 @AutoRecord.Options(withBuilder = true, memoizedHashCode = true, memoizedToString = true)
 @RecordBuilder.Options(addConcreteSettersForOptional = true)

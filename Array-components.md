@@ -10,8 +10,6 @@ That's why, when there is an array recordComponent in generated record, AutoReco
 Here's an example interface:
 
 ```java
-import pl.com.labaj.autorecord.AutoRecord;
-
 @AutoRecord
 interface Person {
     String name();
@@ -22,15 +20,6 @@ interface Person {
 Here's the corresponding generated record that demonstrates array recordComponent handling:
 
 ```java
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
-
-import javax.annotation.processing.Generated;
-import java.util.Arrays;
-import java.util.Objects;
-
-import static java.util.Objects.hash;
-import static java.util.Objects.requireNonNull;
-
 @Generated("pl.com.labaj.autorecord.AutoRecord")
 @GeneratedWithAutoRecord
 record PersonRecord(String name, String[] permissions) implements Person {

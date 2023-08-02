@@ -9,9 +9,6 @@ To ignore a recordComponent, simply add `@Ignored` annotation to the correspondi
 Here's an example interface:
 
 ```java
-import pl.com.labaj.autorecord.AutoRecord;
-import pl.com.labaj.autorecord.Ignored;
-
 @AutoRecord
 interface Person {
     String name();
@@ -25,14 +22,6 @@ interface Person {
 Here's the corresponding generated record that demonstrates ignoring the recordComponent:
 
 ```java
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
-import pl.com.labaj.autorecord.Ignored;
-import javax.annotation.processing.Generated;
-import java.util.Objects;
-
-import static java.util.Objects.hash;
-import static java.util.Objects.requireNonNull;
-
 @Generated("pl.com.labaj.autorecord.AutoRecord")
 @GeneratedWithAutoRecord
 record PersonRecord(String name, int age, @Ignored String debugInfo) implements Person {

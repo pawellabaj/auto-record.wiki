@@ -27,8 +27,6 @@ This is why AutoRecord was created.
 Create your value class as an `interface`, with an accessor method for each desired property, and annotate it with [@AutoRecord](https://github.com/pawellabaj/auto-record/blob/main/modules/auto-record/src/main/java/pl/com/labaj/autorecord/AutoRecord.java) annotation:
 
 ```java
-import pl.com.labaj.autorecord.AutoRecord;
-
 @AutoRecord
 interface Person {
     String name();
@@ -39,12 +37,6 @@ interface Person {
 AutoRecord will then generate a Java `record` that implements your interface. The constructor parameters correspond, in order, to the interface methods:
 
 ```java
-import static java.util.Objects.requireNonNull;
-
-import java.lang.String;
-import javax.annotation.processing.Generated;
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
-
 @Generated("pl.com.labaj.autorecord.AutoRecord")
 @GeneratedWithAutoRecord
 record PersonRecord(String name, int age) implements Person {
@@ -65,8 +57,6 @@ This method should have a clear and descriptive name and take all required param
 Here is an example of what this might look like:
 
 ```java
-import pl.com.labaj.autorecord.AutoRecord;
-
 @AutoRecord
 interface Person {
     String name();
@@ -94,6 +84,7 @@ Add the following dependency to your `pom.xml` file:
     <groupId>pl.com.labaj</groupId>
     <artifactId>auto-record</artifactId>
     <version>${auto-record.version}</version>
+    <scope>provided</scope>
 </dependency>
 ```
 

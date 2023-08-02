@@ -12,4 +12,5 @@
   * [Single record options](Single-record-options)
   * [Custom annotations](Custom-annotations) 
   * [Extensions](Extensions) 
+    * [ARICE](ARICE)
 * [JaCoCo exclusion](JaCoCo-exclusion)

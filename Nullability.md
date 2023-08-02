@@ -8,10 +8,6 @@ If you want to allow a recordComponent to be nullable, you can annotate the corr
 Here's an example interface:
 
 ```java
-import pl.com.labaj.autorecord.AutoRecord;
-
-import javax.annotation.Nullable;
-
 @AutoRecord
 interface Person {
     String name();
@@ -24,12 +20,6 @@ interface Person {
 Here's the corresponding generated record that demonstrates nullability checking:
 
 ```java
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
-import javax.annotation.Nullable;
-import javax.annotation.processing.Generated;
-
-import static java.util.Objects.requireNonNull;
-
 @Generated("pl.com.labaj.autorecord.AutoRecord")
 @GeneratedWithAutoRecord
 record PersonRecord(String name, int age, @Nullable String email) implements Person {

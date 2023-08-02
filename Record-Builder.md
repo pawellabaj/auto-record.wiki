@@ -15,8 +15,6 @@ It includes also a `toBuilder()` method, which returns a builder instance with t
 Here's an example interface:
 
 ```java
-import pl.com.labaj.autorecord.AutoRecord;
-
 @AutoRecord
 @AutoRecord.Options(withBuilder = true)
 interface Person {
@@ -28,13 +26,6 @@ interface Person {
 Here's the corresponding generated record that demonstrates builder generation:
 
 ```java
-import io.soabase.recordbuilder.core.RecordBuilder;
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
-
-import javax.annotation.processing.Generated;
-
-import static java.util.Objects.requireNonNull;
-
 @Generated("pl.com.labaj.autorecord.AutoRecord")
 @GeneratedWithAutoRecord
 @RecordBuilder
@@ -76,8 +67,6 @@ It is recommended to provide in your interface:
 Here is an example of what it might look like:
 
 ```java
-import pl.com.labaj.autorecord.AutoRecord;
-
 @AutoRecord
 @AutoRecord.Options(withBuilder = true)
 interface Person {
@@ -100,9 +89,6 @@ If you want to customize the builder generation process, you can add the `Record
 Here's an example interface:
 
 ```java
-import io.soabase.recordbuilder.core.RecordBuilder;
-import pl.com.labaj.autorecord.AutoRecord;
-
 @AutoRecord
 @AutoRecord.Options(withBuilder = true)
 @RecordBuilder.Options(suffix = "_Creator")
@@ -115,13 +101,6 @@ interface PersonB {
 Here's the corresponding generated record that demonstrates builder generation:
 
 ```java
-import io.soabase.recordbuilder.core.RecordBuilder;
-import pl.com.labaj.autorecord.GeneratedWithAutoRecord;
-
-import javax.annotation.processing.Generated;
-
-import static java.util.Objects.requireNonNull;
-
 @Generated("pl.com.labaj.autorecord.AutoRecord")
 @GeneratedWithAutoRecord
 @RecordBuilder

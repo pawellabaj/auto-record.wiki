@@ -16,14 +16,7 @@ Here is the example of custom annotation:
 ```java
 package pl.com.labaj.autorecord;
 
-import io.soabase.recordbuilder.core.RecordBuilder;
-import pl.com.labaj.autorecord.extension.compact.LoggingExtension;
-
-import java.lang.annotation.Retention;
-import java.lang.annotation.Target;
-
-import static java.lang.annotation.ElementType.TYPE;
-import static java.lang.annotation.RetentionPolicy.SOURCE;
+import (...)
 
 @Retention(SOURCE)
 @Target(TYPE)
@@ -38,8 +31,6 @@ public @interface CustomAutoRecord {}
 Then, you can use this custom annotation instead of @AutoRecord on your record interfaces:
 
 ```java
-import pl.com.labaj.autorecord.CustomAutoRecord;
-
 @CustomAutoRecord
 interface Person {
     String name();
