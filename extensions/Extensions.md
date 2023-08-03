@@ -13,7 +13,7 @@ interface:
 
 These interfaces provide a set of methods that you can override to customize various aspects of the record generation process.
 
-Please see [Javadoc](https://javadoc.io/doc/pl.com.labaj/auto-record/latest/pl/com/labaj/autorecord/extension/package-summary.html) comments of specific
+Please see [Javadoc](https://javadoc.io/doc/pl.com.labaj.autorecord/auto-record/latest/pl/com/labaj/autorecord/extension/package-summary.html) comments of specific
 interfaces to see what methods needs to be implemented while developing an extension
 
 ## Known available extensions
