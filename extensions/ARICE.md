@@ -78,7 +78,7 @@ record PersonRecord(String name,
 ```
 
 Additional utility class `ARICE` is generated with `immutable` methods for collections.
-Here id the excerpt presenting methods for `Set`s and `List`s:
+Here's the excerpt presenting methods for `Set`s and `List`s:
 
 ```java
 public static<E> Set<E> immutable(Set<E> set){
@@ -158,7 +158,7 @@ record ItemRecord(String name, Set<String> properties, UserImmutableList<Double>
 ```
 
 Additional utility class `ARICE_GIMSDUD` is generated with `immutable` methods for collections.
-Here id the excerpt presenting methods for `List`s:
+Here's the excerpt presenting methods for `List`s:
 
 ```java
 public static<E> List<E> immutable(List<E> list){

@@ -20,12 +20,12 @@ interfaces to see what methods needs to be implemented while developing an exten
 
 | extension                                                                    | description                                                                                                                               | docummnetation  |
 |:-----------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------|:----------------|
-| [ARICE](https://github.com/pawellabaj/auto-record/tree/main/arice/extension) | Auto Record Immutable Collections Etension. Extension for customizing a record generation process with support for immutable collections. | [WIKI]((ARICE)) 
+| [ARICE](https://github.com/pawellabaj/auto-record/tree/main/arice/extension) | Auto Record Immutable Collections Etension. Extension for customizing a record generation process with support for immutable collections. | [WIKI](ARICE) 
 
 # How to use extensions
 
 To add an extension to the record generation
-process, [@AutoRecord.Extension](https://github.com/pawellabaj/auto-record/blob/main/modules/auto-record/src/main/java/pl/com/labaj/autorecord/AutoRecord.java#L95)
+process, [@AutoRecord.Extension](https://github.com/pawellabaj/auto-record/blob/main/modules/auto-record/src/main/java/pl/com/labaj/autorecord/AutoRecord.java)
 annotation needs to be used.
 The annotation allows to specify the class of the extension and parameters that will be passed to it.
 
